@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lá chắn số</title>
+<meta name="claude:search" content="Ứng dụng học tập trên điện thoại giúp học sinh rèn kỹ năng nhận diện tin giả, lừa đảo trực tuyến và an toàn mạng. Gồm trò chơi Thật hay giả, mô phỏng tin nhắn lừa đảo, thư viện kiến thức, bản tin cảnh báo và bài kiểm tra. Giao diện thẻ, thanh điều hướng dưới, màu trắng với điểm nhấn đỏ cam.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE: một trạm kiểm chứng thân thiện, nghiêm túc nhưng không dọa nạt
+   IDEA: chiếc khiên và con dấu "ĐÃ KIỂM CHỨNG" — mỗi bài đăng đi qua trạm soi
+   PICTURE: khiên lớn trên nền đỏ cam ở trang chủ; bài đăng mô phỏng như bảng tin thật
+   COLOUR/TYPE: trắng ngà, mực than, đỏ cam cảnh báo, xanh dương tin cậy; Be Vietnam Pro
+   LAYOUT: một cột cho điện thoại, thanh tab dưới, thẻ bo tròn */
+:root{color-scheme:light dark;--bg:light-dark(#faf8f4,#121212);--card:light-dark(#ffffff,#1d1d1d);--ink:light-dark(#1c1c1c,#f1eee8);--mute:light-dark(#5f5b55,#a9a39a);--line:light-dark(#e6e1d8,#333);--hot:#e8471c;--hot2:light-dark(#fde7df,#3a1d14);--ok:#1a7f4b;--ok2:light-dark(#dff3e7,#13301f);--blue:#1f5fd6;--blue2:light-dark(#e3ecfc,#142441);--warn:#b7791f;--warn2:light-dark(#fbf0d9,#33280f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{line-height:1.15;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(30px,8vw,44px);font-weight:800}h2{font-size:24px;font-weight:800}h3{font-size:18px;font-weight:700}
+p{margin:.3em 0 .8em}
+.wrap{max-width:680px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.btn{appearance:none;border:0;border-radius:12px;min-height:48px;padding:10px 16px;font:600 16px/1.2 inherit;font-family:inherit;cursor:pointer;background:var(--ink);color:var(--bg);width:100%}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.hot{background:var(--hot);color:#fff}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mute{color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--blue2);color:var(--blue)}
+.small{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--hot);color:#fff;padding:22px 16px 28px;position:relative;overflow:hidden}
+.top .in{max-width:680px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:12px;align-items:center}
+.top p{opacity:.95;margin:0}
+.top svg{width:110px;height:128px}
+.stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.stat{background:rgba(255,255,255,.16);border-radius:12px;padding:8px 10px}
+.stat b{display:block;font-size:22px;line-height:1.1}
+.stat span{font-size:12.5px}
+</style>
+<header class="top" id="top">
+  <div class="in">
+    <div>
+      <h1>Lá chắn số</h1>
+      <p>Tập nhận diện tin giả, lừa đảo và nội dung xấu, độc trên mạng xã hội.</p>
+    </div>
+    <svg viewBox="0 0 120 140" aria-hidden="true">
+      <path d="M60 6 108 24v38c0 34-21 58-48 72C33 120 12 96 12 62V24z" fill="#fff"/>
+      <path d="M60 6 108 24v38c0 34-21 58-48 72z" fill="#ffe3d9"/>
+      <path d="M60 18 97 32v30c0 27-16 47-37 59C39 109 23 89 23 62V32z" fill="#1c1c1c"/>
+      <path d="M41 66l13 13 27-29" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="stats" aria-live="polite">
+      <div class="stat"><b id="sPts">0</b><span>điểm</span></div>
+      <div class="stat"><b id="sBest">0</b><span>chuỗi đúng dài nhất</span></div>
+      <div class="stat"><b id="sBadge">0/6</b><span>huy hiệu</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.view{display:none}.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:110px;display:flex;flex-direction:column;gap:6px}
+.tile b{font-size:16px}.tile span{font-size:13.5px;color:var(--mute)}
+.tile i{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff}
+.rule{border-left:6px solid var(--hot);background:var(--hot2)}
+.rule b{color:var(--hot)}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.bd{font-size:13px;padding:6px 10px;border-radius:99px;border:1.5px dashed var(--line);color:var(--mute)}
+.bd.got{border-style:solid;border-color:var(--ok);background:var(--ok2);color:var(--ok);font-weight:600}
+</style>
+<main class="wrap">
+<section class="view on" id="v-home">
+  <div class="card rule">
+    <b>Quy tắc vàng: Chậm lại 30 giây</b>
+    <p style="margin:.3em 0 0">Gặp tin gây sốc, gây giận dữ hay "chia sẻ gấp trước khi bị xóa"? Đừng bấm thích, bình luận hay chia sẻ ngay. Dừng lại, rồi kiểm chứng.</p>
+  </div>
+  <div class="grid2">
+    <button class="tile" data-go="game"><i style="background:var(--hot)">?</i><b>Thật hay giả?</b><span>Soi từng bài đăng, ghi điểm, nhận huy hiệu</span></button>
+    <button class="tile" data-go="sim"><i style="background:var(--blue)">✉</i><b>Mô phỏng lừa đảo</b><span>Trò chuyện với "kẻ lừa đảo" và chọn cách xử lý</span></button>
+    <button class="tile" data-go="learn"><i style="background:var(--ink)">i</i><b>Kiến thức</b><span>Quy trình kiểm chứng, chiêu lừa, pháp luật</span></button>
+    <button class="tile" data-go="news"><i style="background:var(--warn)">!</i><b>Bản tin cảnh báo</b><span>Vụ việc thật, hậu quả thật, nguồn chính thống</span></button>
+  </div>
+  <div class="card">
+    <h3>Huy hiệu của em</h3>
+    <div class="badges" id="badges"></div>
+    <p class="small" style="margin-top:10px">Điểm và huy hiệu chỉ lưu trên điện thoại của em.</p>
+  </div>
+  <button class="btn" data-go="test">Làm bài kiểm tra 10 câu</button>
+  <p class="small" style="margin-top:14px">Ứng dụng hỗ trợ học tập, được xây dựng với sự hỗ trợ của công cụ trí tuệ nhân tạo. Các tình huống trong trò chơi là mô phỏng, không phải bài đăng có thật.</p>
+</section>
+
+<style>
+.post{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ph{display:flex;gap:10px;align-items:center;padding:12px 14px}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
+.ph b{display:block;font-size:15px}.ph span{font-size:12.5px;color:var(--mute)}
+.pb{padding:0 14px 14px;white-space:pre-line}
+.pm{display:flex;gap:16px;padding:10px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.choices{display:grid;gap:8px;margin-top:12px}
+.choice{min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 16px/1.2 inherit;font-family:inherit;cursor:pointer;text-align:left;padding:10px 14px}
+.choice.right{border-color:var(--ok);background:var(--ok2)}
+.choice.wrong{border-color:var(--hot);background:var(--hot2)}
+.fb{margin-top:12px;border-radius:14px;padding:14px}
+.fb.good{background:var(--ok2)}.fb.bad{background:var(--hot2)}
+.fb ul{margin:.4em 0 0;padding-left:20px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 12px}
+.bar>i{display:block;height:100%;background:var(--hot);width:0;transition:width .3s}
+.stamp{display:inline-block;border:3px solid currentColor;border-radius:8px;padding:2px 10px;font-weight:800;transform:rotate(-4deg);letter-spacing:.02em}
+</style>
+<section class="view" id="v-game">
+  <h2>Thật hay giả?</h2>
+  <p class="mute">Đọc bài đăng như khi em lướt mạng. Chọn cách em sẽ xử lý.</p>
+  <div id="gHead" class="small"></div>
+  <div class="bar"><i id="gBar"></i></div>
+  <div id="gBox"></div>
+</section>
+
+<style>
+.chat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:240px}
+.msg{max-width:85%;padding:10px 12px;border-radius:16px;white-space:pre-line;font-size:15.5px}
+.msg.them{background:var(--blue2);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--ink);color:var(--bg);align-self:flex-end;border-bottom-right-radius:4px}
+.msg.sys{align-self:center;max-width:100%;background:var(--warn2);font-size:14px;border-radius:12px}
+.scen{display:grid;gap:8px}
+</style>
+<section class="view" id="v-sim">
+  <h2>Mô phỏng lừa đảo</h2>
+  <p class="mute">Kẻ lừa đảo sẽ nhắn cho em. Hãy chọn câu trả lời. Đây là tình huống mô phỏng dựa trên các thủ đoạn mà cơ quan công an đã cảnh báo.</p>
+  <div id="simPick" class="scen"></div>
+  <div id="simBox" hidden>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="choices" id="simCh"></div>
+  </div>
+</section>
+
+<style>
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:10px 0;padding:0 16px}
+summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:48px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--mute)}
+details[open] summary::after{content:"–"}
+details>div{padding-bottom:14px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 12px 44px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--hot);color:#fff;display:grid;place-items:center;font-weight:800}
+.scam{border-left:5px solid var(--warn);padding:10px 12px;background:var(--warn2);border-radius:10px;margin:10px 0}
+.law{border-left:5px solid var(--blue);padding:10px 12px;background:var(--blue2);border-radius:10px;margin:10px 0}
+</style>
+<section class="view" id="v-learn">
+  <h2>Kiến thức</h2>
+  <p class="mute">Bấm vào từng mục để mở.</p>
+  <div id="learnBox"></div>
+</section>
+
+<style>
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.chip{flex:none;min-height:40px;padding:6px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px inherit;font-family:inherit;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.news h3{margin-top:6px}
+.news dl{margin:8px 0 0}.news dt{font-weight:700;font-size:14px;margin-top:8px}.news dd{margin:2px 0 0}
+.news a{color:var(--blue);font-weight:600;word-break:break-word}
+.sample{font-size:12.5px;font-weight:700;color:var(--warn)}
+</style>
+<section class="view" id="v-news">
+  <h2>Bản tin cảnh báo</h2>
+  <p class="mute">Các vụ việc do thầy cô và câu lạc bộ "Chiến sĩ an ninh số" chọn từ báo chí chính thống. Bấm vào nguồn để đọc bài gốc.</p>
+  <div class="filters" id="nFil"></div>
+  <p class="small" id="nState">Đang tải bản tin…</p>
+  <div id="nBox"></div>
+</section>
+
+<style>
+.field{display:grid;gap:6px;margin-bottom:12px}
+.field label{font-weight:600;font-size:15px}
+.field input,.field select{font:16px inherit;font-family:inherit;min-height:48px;border-radius:12px;border:1.5px solid var(--line);padding:8px 12px;background:var(--card);color:var(--ink)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.score{font-size:56px;font-weight:800;line-height:1;color:var(--hot)}
+.copy{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:10px;font-size:14px}
+</style>
+<section class="view" id="v-test">
+  <h2>Bài kiểm tra 10 tình huống</h2>
+  <div id="tBox"></div>
+</section>
+</main>
+
+<style>
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:9}
+nav.tabs button{appearance:none;border:0;background:none;color:var(--mute);font:600 12px/1.2 inherit;font-family:inherit;min-height:52px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:10px}
+nav.tabs button svg{width:22px;height:22px}
+nav.tabs button.on{color:var(--hot)}
+</style>
+<nav class="tabs" aria-label="Điều hướng">
+  <button data-go="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Trang chủ</button>
+  <button data-go="game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M8 10v4M6 12h4M15 11h.01M18 13h.01"/></svg>Trò chơi</button>
+  <button data-go="sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>Mô phỏng</button>
+  <button data-go="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h7a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H4zM20 5h-6"/><path d="M20 5v12h-6"/></svg>Kiến thức</button>
+  <button data-go="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>Bản tin</button>
+</nav>
+
+<script>
+{
+/* ====== CẤU HÌNH (giáo viên sửa 2 dòng này, xem file hướng dẫn) ====== */
+const CONFIG = {
+  NEWS_CSV_URL: "",   // Link CSV của Google Sheet bản tin (Tệp > Chia sẻ > Công bố lên web > CSV)
+  RESULT_URL: ""      // Link Web app của Google Apps Script để nhận kết quả bài kiểm tra
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {
+  get(k, d){ try { const v = localStorage.getItem("lcs_" + k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem("lcs_" + k, JSON.stringify(v)); } catch(e){} }
+};
+let st = store.get("st", {pts:0, best:0, streak:0, played:0, sims:[], learned:0, tests:0});
+
+/* ====== HUY HIỆU ====== */
+const BADGES = [
+  {id:"b1", name:"Lần đầu soi tin", ok:s=>s.played>=1},
+  {id:"b2", name:"Chuỗi 5 câu đúng", ok:s=>s.best>=5},
+  {id:"b3", name:"Thợ săn tin giả (100 điểm)", ok:s=>s.pts>=100},
+  {id:"b4", name:"Không mắc bẫy (3 mô phỏng)", ok:s=>(s.sims||[]).length>=3},
+  {id:"b5", name:"Ham học (đọc 5 mục)", ok:s=>s.learned>=5},
+  {id:"b6", name:"Hoàn thành bài kiểm tra", ok:s=>s.tests>=1}
+];
+function save(){ store.set("st", st); paint(); }
+function paint(){
+  $("#sPts").textContent = st.pts;
+  $("#sBest").textContent = st.best;
+  const got = BADGES.filter(b => b.ok(st));
+  $("#sBadge").textContent = got.length + "/" + BADGES.length;
+  $("#badges").innerHTML = BADGES.map(b => `<span class="bd ${b.ok(st)?"got":""}">${b.ok(st)?"✓ ":""}${esc(b.name)}</span>`).join("");
+}
+
+/* ====== ĐIỀU HƯỚNG ====== */
+const VIEWS = ["home","game","sim","learn","news","test"];
+function go(v){
+  if(!VIEWS.includes(v)) v = "home";
+  VIEWS.forEach(x => $("#v-" + x).classList.toggle("on", x === v));
+  document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.go === v));
+  $("#top").style.display = v === "home" ? "" : "none";
+  if(v === "game" && !G.cur) nextQ();
+  if(v === "test") renderTestStart();
+  window.scrollTo(0,0);
+  if(location.hash !== "#" + v) history.replaceState(null, "", "#" + v);
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if(b) go(b.dataset.go); });
+
+/* ====== NGÂN HÀNG TÌNH HUỐNG TRÒ CHƠI ======
+   a: 0 = Có thể tin được, 1 = Tin giả / lừa đảo, 2 = Cần kiểm chứng thêm */
+const POSTS = [
+ {n:"Tin Nóng 24h Online", t:"3 giờ trước · trang lập 2 ngày", c:"#7a3cff", x:"KHẨN CẤP!!! Bộ Giáo dục cho học sinh cả nước nghỉ học 1 tháng từ tuần sau vì dịch bệnh mới. Chia sẻ ngay cho bạn bè biết!!!", a:1, why:["Trang mới lập, tên chung chung, không phải cơ quan báo chí","Dùng nhiều dấu chấm than, giục chia sẻ","Không có nguồn, không có số hiệu văn bản","Thông tin quan trọng như vậy chắc chắn có trên trang chính thức của Bộ GD&ĐT, báo lớn"]},
+ {n:"Thông tin Chính phủ ✔", t:"Hôm qua · trang chính thức có dấu xác minh", c:"#c62828", x:"Thủ tướng ký công điện về ứng phó mưa lũ tại các tỉnh miền Trung. Toàn văn công điện xem tại Cổng Thông tin điện tử Chính phủ.", a:0, why:["Trang chính thức, có dấu xác minh","Có dẫn tới văn bản gốc để đối chiếu","Giọng văn khách quan, không giật gân"]},
+ {n:"Ngọc Trâm", t:"Tin nhắn · tài khoản có ảnh đại diện mới đổi", c:"#00897b", x:"Ê bạn ơi, mình đang ở ngoài, điện thoại hết tiền, bạn chuyển giúp mình 2 triệu vào số tài khoản này nha, tối mình trả liền. Gấp lắm!", a:1, why:["Mượn tiền gấp qua tin nhắn: dấu hiệu tài khoản người quen bị chiếm","Tài khoản nhận tiền không đứng tên người đó","Cách đúng: gọi điện thoại hoặc gọi video trực tiếp để xác minh"]},
+ {n:"Hội Yêu Lịch Sử Thật", t:"5 giờ trước · 12.000 lượt chia sẻ", c:"#5d4037", x:"SỰ THẬT LỊCH SỬ MÀ SÁCH GIÁO KHOA GIẤU! Đọc nhanh trước khi bị xóa, chia sẻ để nhiều người biết sự thật…", a:1, why:["Kiểu tiêu đề \"sự thật bị che giấu\" là thủ đoạn quen thuộc của tin xuyên tạc","Không tác giả, không tài liệu dẫn chứng","Thúc giục chia sẻ \"trước khi bị xóa\" để đánh vào tâm lý tò mò","Lượt chia sẻ nhiều không có nghĩa là đúng"]},
+ {n:"Tuyển CTV Online Uy Tín", t:"Quảng cáo · được tài trợ", c:"#f57c00", x:"Việc nhẹ lương cao! Chỉ cần thả tim, bình luận sản phẩm, nhận 300.000–500.000đ/ngày. Học sinh, sinh viên làm được. Nạp 200.000đ phí kích hoạt tài khoản.", a:1, why:["\"Việc nhẹ lương cao\" và yêu cầu nạp tiền trước là dấu hiệu lừa đảo điển hình","Ban đầu có thể trả vài chục nghìn để tạo lòng tin, sau đó yêu cầu nạp số tiền lớn hơn","Công việc thật không bắt người lao động đóng tiền trước"]},
+ {n:"Báo An Giang ✔", t:"Sáng nay · trang chính thức", c:"#1565c0", x:"Điện lực thông báo lịch tạm ngưng cung cấp điện tại một số xã để bảo trì lưới điện; chi tiết thời gian, khu vực xem trong bài.", a:0, why:["Cơ quan báo chí chính thức của địa phương","Thông tin cụ thể, có đơn vị chịu trách nhiệm","Có thể đối chiếu với thông báo của đơn vị điện lực"]},
+ {n:"Hóng Biến Showbiz", t:"1 giờ trước", c:"#ad1457", x:"[VIDEO] Ca sĩ nổi tiếng kêu gọi mọi người đầu tư tiền ảo, lãi 30% mỗi tuần, bấm link để tham gia ngay!", a:1, why:["Video người nổi tiếng kêu gọi đầu tư có thể là deepfake (ghép mặt, giả giọng bằng AI)","Lãi suất cao bất thường là dấu hiệu lừa đảo đầu tư","Không bấm vào đường link lạ"]},
+ {n:"Bạn cùng lớp (Minh Khoa)", t:"Nhóm lớp 10A", c:"#2e7d32", x:"Nghe nói mai trường nghỉ vì có đoàn kiểm tra, ai biết thật không?", a:2, why:["Tin đồn chưa rõ nguồn, nhưng không mang tính kích động","Cách đúng: hỏi giáo viên chủ nhiệm hoặc xem thông báo chính thức của trường","Không chuyển tiếp tin đồn sang nhóm khác khi chưa xác minh"]},
+ {n:"Cảnh Báo Thiên Tai VN", t:"30 phút trước · trang lạ", c:"#455a64", x:"Ảnh đê vỡ ở An Giang sáng nay, nước tràn vào nhà dân. Mọi người cẩn thận!", img:true, a:2, why:["Cần kiểm chứng: tìm kiếm ảnh ngược (Google Ống kính) để xem ảnh xuất hiện lần đầu khi nào, ở đâu","Đối chiếu với Báo An Giang, đài truyền hình, chính quyền địa phương","Nhiều ảnh \"thiên tai hôm nay\" thực ra là ảnh cũ ở nơi khác"]},
+ {n:"Công an tỉnh ✔", t:"Hôm qua · trang chính thức", c:"#1b5e20", x:"Cảnh báo thủ đoạn giả danh cán bộ công an gọi video, yêu cầu chuyển tiền vào \"tài khoản tạm giữ\" để chứng minh vô tội. Công an không làm việc qua điện thoại và không yêu cầu chuyển tiền.", a:0, why:["Trang chính thức của cơ quan công an","Đây là cảnh báo hữu ích, nên chia sẻ cho người thân"]},
+ {n:"Khánh Linh 2k8", t:"Tài khoản · 9 bạn bè · ảnh đại diện là ảnh mạng", c:"#6a1b9a", x:"(Bình luận giống hệt nhau xuất hiện dưới 40 bài viết khác nhau trong 10 phút) \"Chính quyền toàn lừa dối dân, ai còn tin thì ngu!\"", a:1, why:["Rải bình luận giống hệt ở hàng loạt bài trong thời gian ngắn: dấu hiệu tài khoản ảo (bot)","Ít bạn bè, ảnh đại diện là ảnh mạng","Mục đích tạo \"dư luận giả\" và kích động","Cách xử lý: không tranh cãi, báo cáo tài khoản"]},
+ {n:"Ngân hàng X – CSKH", t:"Tin nhắn SMS", c:"#0277bd", x:"Tài khoản của quý khách sẽ bị khóa sau 24h. Vui lòng cập nhật thông tin tại: nganhangx-xacthuc.top để tránh gián đoạn.", a:1, why:["Đường link lạ, tên miền không phải của ngân hàng","Tạo áp lực thời gian (\"sau 24h\")","Ngân hàng không yêu cầu cập nhật thông tin qua đường link trong tin nhắn","Không bao giờ nhập mật khẩu, mã OTP vào trang lạ"]},
+ {n:"Thầy Hùng – GVCN 11A1", t:"Tin nhắn Zalo · tài khoản mới, ảnh giống thầy", c:"#37474f", x:"Phụ huynh em Nam chú ý: em Nam bị chấn thương đang cấp cứu, cần chuyển gấp 15 triệu tiền phẫu thuật vào số tài khoản bệnh viện sau.", a:1, why:["Thủ đoạn giả danh giáo viên báo tin con cấp cứu để lừa phụ huynh","Tài khoản mới, chỉ dùng ảnh của thầy","Cách đúng: gọi trực tiếp số điện thoại của giáo viên, nhà trường để xác minh"]},
+ {n:"VTV24 ✔", t:"2 giờ trước · trang chính thức", c:"#d32f2f", x:"Tổng hợp tin thời sự trong ngày: thời tiết, giao thông, giáo dục. Xem chi tiết từng tin trong bài viết.", a:0, why:["Trang báo chí chính thức, có xác minh","Nội dung tổng hợp, khách quan"]},
+ {n:"Chuyện Lạ Bốn Phương", t:"Video ngắn · 2 triệu lượt xem", c:"#ef6c00", x:"Uống nước chanh pha muối mỗi sáng chữa khỏi ung thư chỉ trong 1 tháng, bác sĩ giấu kín!", a:1, why:["Lời khuyên sức khỏe \"chữa khỏi\" bệnh nặng không có căn cứ khoa học","\"Bác sĩ giấu kín\" là kiểu tiêu đề gây tò mò","Thông tin sức khỏe phải đối chiếu với Bộ Y tế, cơ sở y tế"]},
+ {n:"Số lạ", t:"Cuộc gọi · đầu số lạ", c:"#424242", x:"\"Em là học sinh đúng không? Em đang liên quan một vụ án rửa tiền. Em phải đến khách sạn một mình, tắt điện thoại với gia đình và làm theo hướng dẫn của chúng tôi.\"", a:1, why:["Thủ đoạn \"bắt cóc trực tuyến\": cô lập nạn nhân rồi ép gia đình chuyển tiền","Cơ quan công an không làm việc qua điện thoại, không yêu cầu giữ bí mật với gia đình","Cách đúng: cúp máy, báo ngay cho cha mẹ, thầy cô, gọi 113"]},
+ {n:"Trang Fan Idol Hàn", t:"Nhóm người hâm mộ", c:"#ec407a", x:"Tặng 50 vé concert miễn phí! Chỉ cần đăng nhập Facebook qua link này để xác nhận là fan thật.", a:1, why:["Yêu cầu đăng nhập qua đường link lạ: thủ đoạn đánh cắp tài khoản","Quà tặng quá hời","Chỉ đăng nhập trên ứng dụng hoặc trang chính thức"]},
+ {n:"Đoàn trường ✔", t:"Trang của Đoàn trường", c:"#c62828", x:"Phát động cuộc thi thiết kế poster \"Học sinh với an toàn mạng\". Thể lệ chi tiết xem tại bảng tin và trang của trường.", a:0, why:["Trang chính thức của tổ chức trong trường","Có thể hỏi trực tiếp thầy cô phụ trách"]},
+ {n:"Tin Tức Kinh Tế Mới", t:"Hôm nay", c:"#5d4037", x:"Nghe nói sắp đổi tiền, tiền cũ không dùng được nữa, mọi người lo đổi vàng gấp!", a:1, why:["Tin đồn gây hoang mang về chính sách tiền tệ","Không có nguồn, không có văn bản","Chính sách lớn luôn có thông báo chính thức từ Ngân hàng Nhà nước, Chính phủ","Chia sẻ tin sai sự thật gây hoang mang có thể bị xử phạt"]},
+ {n:"Lớp phó học tập", t:"Nhóm lớp", c:"#00796b", x:"Cô chủ nhiệm nhắn: thứ Hai nộp bài thu hoạch trải nghiệm. Ảnh chụp tin nhắn của cô mình gửi bên dưới.", a:2, why:["Có vẻ đáng tin, nhưng ảnh chụp tin nhắn có thể bị cắt ghép","Nếu thấy lạ, hỏi lại cô chủ nhiệm","Đây là tình huống bình thường, không nguy hiểm, chỉ cần xác nhận lại"]}
+];
+const CH = ["Có thể tin được","Tin giả / lừa đảo","Cần kiểm chứng thêm"];
+const G = {order:[], i:0, cur:null, round:0, right:0};
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function nextQ(){
+  if(!G.order.length || G.i >= G.order.length){ G.order = shuffle(POSTS.map((_,k)=>k)); G.i = 0; }
+  if(G.round >= 10){ return endRound(); }
+  G.cur = POSTS[G.order[G.i++]];
+  G.round++;
+  const p = G.cur;
+  $("#gHead").textContent = "Câu " + G.round + "/10 · đúng " + G.right;
+  $("#gBar").style.width = (G.round-1)*10 + "%";
+  $("#gBox").innerHTML = `
+    <article class="post">
+      <div class="ph"><div class="av" style="background:${p.c}">${esc(p.n.trim()[0])}</div><div><b>${esc(p.n)}</b><span>${esc(p.t)}</span></div></div>
+      <div class="pb">${esc(p.x)}</div>
+      ${p.img ? `<svg viewBox="0 0 400 180" style="display:block;width:100%;height:auto" aria-label="Ảnh minh họa đính kèm bài đăng"><rect width="400" height="180" fill="#8fa9b8"/><path d="M0 120 Q100 100 200 125 T400 115 V180 H0Z" fill="#5d7f93"/><rect x="60" y="70" width="70" height="50" fill="#d9cfc2"/><path d="M55 72 95 45 135 72Z" fill="#a1887f"/><rect x="250" y="80" width="60" height="42" fill="#e0d6c8"/><path d="M245 82 280 58 315 82Z" fill="#8d6e63"/></svg>` : ""}
+      <div class="pm"><span>Thích</span><span>Bình luận</span><span>Chia sẻ</span></div>
+    </article>
+    <div class="choices">${CH.map((c,k)=>`<button class="choice" data-a="${k}">${c}</button>`).join("")}</div>
+    <div id="gFb"></div>`;
+  document.querySelectorAll("#gBox .choice").forEach(b => b.addEventListener("click", () => answer(+b.dataset.a)));
+}
+function answer(k){
+  const p = G.cur, ok = k === p.a;
+  document.querySelectorAll("#gBox .choice").forEach(b => { b.disabled = true; const a=+b.dataset.a; if(a===p.a) b.classList.add("right"); else if(a===k) b.classList.add("wrong"); });
+  if(ok){ G.right++; st.streak++; st.pts += 10; st.best = Math.max(st.best, st.streak); } else st.streak = 0;
+  st.played++; save();
+  $("#gFb").innerHTML = `<div class="fb ${ok?"good":"bad"}"><span class="stamp" style="color:${ok?"var(--ok)":"var(--hot)"}">${ok?"CHÍNH XÁC":"CHƯA ĐÚNG"}</span>
+    <p style="margin-top:10px"><b>Đáp án: ${CH[p.a]}.</b></p><ul>${p.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>
+    <button class="btn" style="margin-top:12px" id="gNext">${G.round>=10?"Xem kết quả":"Câu tiếp theo"}</button>`;
+  $("#gNext").addEventListener("click", nextQ);
+  $("#gHead").textContent = "Câu " + G.round + "/10 · đúng " + G.right;
+  $("#gBar").style.width = G.round*10 + "%";
+}
+function endRound(){
+  const r = G.right;
+  $("#gHead").textContent = "Hoàn thành lượt chơi";
+  $("#gBox").innerHTML = `<div class="card" style="text-align:center"><div class="score">${r}/10</div>
+    <p>${r>=9?"Xuất sắc! Em là chuyên gia kiểm chứng.":r>=7?"Tốt lắm! Chỉ còn vài bẫy nhỏ.":r>=5?"Khá! Hãy đọc thêm mục Kiến thức.":"Đừng nản, hãy đọc mục Kiến thức rồi chơi lại nhé."}</p>
+    <button class="btn hot" id="gAgain">Chơi lượt mới</button></div>`;
+  $("#gAgain").addEventListener("click", () => { G.round = 0; G.right = 0; nextQ(); });
+}
+
+/* ====== MÔ PHỎNG TRÒ CHUYỆN ====== */
+const SIMS = [
+ {id:"cong-an", title:"Cuộc gọi giả danh công an", who:"Người tự xưng \"Thượng úy Công an\"",
+  steps:{
+   s:{m:"Alo, tôi là cán bộ công an. Số căn cước của em liên quan một đường dây rửa tiền. Em cần hợp tác điều tra ngay, không được nói với ai.", o:[["Dạ… em phải làm gì ạ?","a"],["Em sẽ cúp máy và báo cho bố mẹ, gọi 113 để xác minh.","win"]]},
+   a:{m:"Em mở ứng dụng ngân hàng, chuyển toàn bộ tiền vào tài khoản tạm giữ của cơ quan điều tra. Sau khi xác minh xong sẽ hoàn trả.", o:[["Dạ, em chuyển ngay.","lose"],["Công an không bao giờ yêu cầu chuyển tiền qua điện thoại. Em không làm.","win"]]}
+  },
+  win:"Em đã làm đúng! Cơ quan công an không làm việc qua điện thoại, không yêu cầu chuyển tiền vào \"tài khoản tạm giữ\", không yêu cầu giữ bí mật với gia đình.",
+  lose:"Em đã mắc bẫy. Đây là thủ đoạn giả danh công an đã được cơ quan chức năng cảnh báo nhiều lần. Khi gặp cuộc gọi như vậy: cúp máy, báo cha mẹ, thầy cô, gọi 113."},
+ {id:"viec-nhe", title:"Việc nhẹ lương cao", who:"\"Trợ lý tuyển dụng\"",
+  steps:{
+   s:{m:"Chào em! Bên chị tuyển cộng tác viên online: chỉ cần thả tim sản phẩm, mỗi nhiệm vụ 20.000đ. Em làm thử nhé?", o:[["Dạ, em thử ạ.","a"],["Không, cảm ơn. Em không nhận việc qua tin nhắn lạ.","win"]]},
+   a:{m:"Em làm tốt quá, đã có 60.000đ hoa hồng rồi nè! Nhiệm vụ VIP tiếp theo hoa hồng 30%, em nạp 500.000đ để mở khóa nhé.", o:[["Được thưởng thật mà, em nạp luôn.","lose"],["Công việc thật không bắt nạp tiền. Em dừng lại và chặn tài khoản này.","win"]]}
+  },
+  win:"Chính xác! Kẻ lừa đảo thường trả vài chục nghìn đầu tiên để tạo lòng tin, sau đó dụ nạp số tiền ngày càng lớn rồi chiếm đoạt.",
+  lose:"Em đã mắc bẫy. Sau lần nạp đầu, kẻ gian sẽ báo \"lỗi hệ thống\" và bắt nạp thêm để rút tiền. Nhớ: việc thật không bao giờ bắt đóng tiền trước."},
+ {id:"nguoi-quen", title:"Bạn thân mượn tiền gấp", who:"Tài khoản Messenger của \"bạn thân\"",
+  steps:{
+   s:{m:"Ê mày ơi, tao đang kẹt ở ngoài, chuyển giúp tao 1 triệu vào tài khoản này nha, tối tao trả. Gấp lắm, đừng gọi, tao đang không nghe máy được.", o:[["Ok, gửi số tài khoản đi.","a"],["Để tao gọi video cho mày xác nhận đã.","win"]]},
+   a:{m:"Số tài khoản: ... (tên chủ tài khoản là một người lạ). Chuyển lẹ giùm nha!", o:[["Tên lạ cũng được, chắc tài khoản người nhà nó.","lose"],["Tên chủ tài khoản không phải bạn mình. Mình dừng và gọi điện cho bạn.","win"]]}
+  },
+  win:"Đúng rồi! Tài khoản người quen có thể đã bị chiếm. Luôn gọi điện hoặc gọi video trực tiếp để xác minh trước khi chuyển tiền.",
+  lose:"Em đã mắc bẫy. Dấu hiệu: mượn tiền gấp, không cho gọi điện, tên chủ tài khoản là người lạ. Hãy báo cho bạn để bạn lấy lại tài khoản."},
+ {id:"link-qua", title:"Nhận quà qua đường link", who:"\"Ban tổ chức sự kiện game\"",
+  steps:{
+   s:{m:"Chúc mừng! Tài khoản game của em trúng skin giới hạn. Đăng nhập Facebook qua link này để nhận quà trong 10 phút.", o:[["Bấm link đăng nhập ngay.","a"],["Em không bấm link lạ. Em kiểm tra trên trang chính thức của game.","win"]]},
+   a:{m:"Hệ thống cần mã xác nhận 6 số vừa gửi về điện thoại của em để hoàn tất nhận quà.", o:[["Em gửi mã OTP.","lose"],["Mã OTP không bao giờ được đưa cho ai. Em dừng lại, đổi mật khẩu.","win"]]}
+  },
+  win:"Tuyệt vời! Không bấm link lạ, không đưa mã OTP. Nên bật xác thực hai lớp cho tài khoản.",
+  lose:"Em đã mất tài khoản. Kẻ gian sẽ dùng tài khoản của em để lừa bạn bè em. Hãy nhờ người lớn hỗ trợ lấy lại tài khoản và báo cho bạn bè."}
+ ];
+function renderSimPick(){
+  $("#simBox").hidden = true; $("#simPick").hidden = false;
+  $("#simPick").innerHTML = SIMS.map(s => `<button class="tile" data-sim="${s.id}" style="min-height:0"><b>${(st.sims||[]).includes(s.id)?"✓ ":""}${esc(s.title)}</b><span>${esc(s.who)}</span></button>`).join("");
+  document.querySelectorAll("[data-sim]").forEach(b => b.addEventListener("click", () => runSim(b.dataset.sim)));
+}
+function addMsg(cls, text){ const d = document.createElement("div"); d.className = "msg " + cls; d.textContent = text; $("#chat").appendChild(d); d.scrollIntoView({block:"nearest"}); }
+function runSim(id){
+  const s = SIMS.find(x => x.id === id);
+  $("#simPick").hidden = true; $("#simBox").hidden = false; $("#chat").innerHTML = "";
+  addMsg("sys", "Đang trò chuyện với: " + s.who);
+  const step = key => {
+    $("#simCh").innerHTML = "";
+    if(key === "win" || key === "lose"){
+      addMsg("sys", (key==="win"?"✓ AN TOÀN. ":"✗ MẮC BẪY. ") + s[key]);
+      if(key === "win"){ st.sims = Array.from(new Set([...(st.sims||[]), s.id])); st.pts += 15; save(); }
+      $("#simCh").innerHTML = `<button class="btn ghost" id="simBack">Chọn tình huống khác</button>`;
+      $("#simBack").addEventListener("click", renderSimPick);
+      return;
+    }
+    const n = s.steps[key];
+    setTimeout(() => {
+      addMsg("them", n.m);
+      $("#simCh").innerHTML = n.o.map((o,k) => `<button class="choice" data-k="${k}">${esc(o[0])}</button>`).join("");
+      document.querySelectorAll("#simCh .choice").forEach(b => b.addEventListener("click", () => { const o = n.o[+b.dataset.k]; addMsg("me", o[0]); step(o[1]); }));
+    }, 350);
+  };
+  step("s");
+}
+
+/* ====== KIẾN THỨC ====== */
+const LEARN = [
+ {t:"Quy trình kiểm chứng 4 bước", h:`<ol class="steps">
+   <li><b>DỪNG.</b> Không bấm thích, bình luận, chia sẻ ngay. Tự hỏi: tin này có làm mình tức giận, sợ hãi, quá phấn khích không?</li>
+   <li><b>XEM NGUỒN.</b> Ai đăng? Trang chính thức có dấu xác minh hay trang lạ mới lập? Mở tab mới tìm hiểu về chính trang đó.</li>
+   <li><b>ĐỐI CHIẾU.</b> Gõ từ khóa lên công cụ tìm kiếm, xem báo chí chính thống (Cổng Thông tin điện tử Chính phủ, Báo Nhân Dân, VTV, Báo An Giang, Công an tỉnh) có đưa tin không.</li>
+   <li><b>TRUY GỐC.</b> Ảnh có bị cắt ghép, lấy từ sự kiện cũ không? Dùng Google Ống kính (Google Lens) tìm kiếm ảnh ngược. Câu nói có bị cắt khỏi ngữ cảnh không?</li></ol>`},
+ {t:"Checklist 4 điểm nhận diện tài khoản ảo", h:`<p>Có từ 2 dấu hiệu trở lên: hãy cảnh giác.</p><ol class="steps">
+   <li><b>Ảnh đại diện:</b> ảnh mạng, ảnh phong cảnh, ảnh người đẹp, ảnh do AI tạo; tài khoản mới lập.</li>
+   <li><b>Dòng thời gian:</b> ít hoạt động cá nhân thật, nhưng chia sẻ bài chính trị, giật gân dày đặc, vài phút một bài.</li>
+   <li><b>Bạn bè:</b> rất ít bạn hoặc toàn tài khoản lạ, không có tương tác đời thường.</li>
+   <li><b>Bình luận:</b> rải một nội dung giống hệt ở nhiều bài cùng lúc để tạo "dư luận giả".</li></ol>
+   <p>Dấu hiệu 2 và 4 (hành vi) quan trọng hơn, vì tài khoản ảo có thể dùng ảnh thật đánh cắp của người khác.</p>`},
+ {t:"Bỏ đói thuật toán", h:`<p>Mạng xã hội đẩy bài viết tới nhiều người hơn khi bài có nhiều tương tác, kể cả bình luận chửi bới hay phản bác. Vào cãi nhau dưới bài xấu, độc là vô tình giúp nó lan rộng.</p>
+   <ol class="steps"><li>Không xem lâu, không bình luận, không chia sẻ, không chụp màn hình gửi vào nhóm.</li><li>Bấm <b>Báo cáo</b> vi phạm, chọn <b>Ẩn</b> hoặc <b>Không quan tâm</b>.</li><li>Theo dõi các trang chính thống để bảng tin của em tích cực hơn.</li></ol>`},
+ {t:"Nhận diện ảnh, video giả do AI tạo (deepfake)", h:`<ul><li>Khẩu hình không khớp lời nói, giọng đều đều thiếu cảm xúc.</li><li>Mắt ít chớp, ánh sáng trên mặt không khớp với nền.</li><li>Bàn tay, ngón tay, chữ viết trong ảnh bị biến dạng.</li><li>Người nổi tiếng kêu gọi đầu tư, vay tiền, bấm link: gần như chắc chắn là lừa đảo.</li></ul><p><b>Nguyên tắc:</b> video càng gây sốc càng phải đối chiếu với nguồn chính thống.</p>`},
+ {t:"Các chiêu lừa đảo nhắm vào học sinh", h:[
+   ["Việc nhẹ lương cao","Thả tim, bình luận, làm nhiệm vụ nhận hoa hồng; sau đó bắt nạp tiền để \"mở khóa\". Việc thật không bắt đóng tiền trước."],
+   ["Giả danh công an, viện kiểm sát","Gọi điện, gọi video báo em liên quan vụ án, bắt chuyển tiền hoặc giữ bí mật. Công an không làm việc qua điện thoại."],
+   ["Bắt cóc trực tuyến","Dụ học sinh đến khách sạn, tắt liên lạc với gia đình rồi đòi gia đình chuyển tiền chuộc. Gặp tình huống này: báo ngay cha mẹ, gọi 113."],
+   ["Chiếm tài khoản người quen mượn tiền","Nhắn mượn tiền gấp, không cho gọi điện, tài khoản nhận tên lạ. Luôn gọi video xác minh."],
+   ["Quà tặng, nạp game giá rẻ","Bắt đăng nhập qua link lạ hoặc xin mã OTP để \"nhận quà\". Không bao giờ đưa OTP."],
+   ["Giả danh giáo viên, nhà trường","Báo con cấp cứu, thu tiền gấp. Gọi trực tiếp số điện thoại của giáo viên, nhà trường để xác minh."],
+   ["Đầu tư tiền ảo, lãi cao","Hứa lãi vài chục phần trăm mỗi tuần, dùng video người nổi tiếng giả. Lãi cao bất thường là lừa đảo."],
+   ["Tình cảm qua mạng","Làm quen, tạo lòng tin rồi xin ảnh riêng tư để tống tiền, hoặc nhờ nhận hộ quà rồi đòi phí. Không gửi ảnh riêng tư cho bất kỳ ai."]
+  ].map(x=>`<div class="scam"><b>${x[0]}</b><br>${x[1]}</div>`).join("")},
+ {t:"Bảo vệ tài khoản của em", h:`<ol class="steps"><li>Mật khẩu dài từ 12 ký tự, có chữ hoa, chữ thường, số, ký hiệu; mỗi tài khoản một mật khẩu.</li><li>Bật <b>xác thực hai lớp</b> cho Facebook, Zalo, Gmail, TikTok.</li><li>Kiểm tra mục thiết bị đang đăng nhập, đăng xuất thiết bị lạ.</li><li>Đặt chế độ riêng tư: ai được xem bài, ai được nhắn tin.</li><li>Không đưa mã OTP cho bất kỳ ai, kể cả người tự xưng là nhân viên ngân hàng, công an.</li></ol>`},
+ {t:"Dùng trí tuệ nhân tạo có trách nhiệm", h:`<ul><li>AI chỉ là trợ lý gợi ý, không phải trọng tài. Mọi kết luận phải đối chiếu với nguồn chính thống.</li><li>AI có thể sai, có thể "bịa" thông tin hoặc nguồn không có thật.</li><li>Không đưa thông tin cá nhân của mình, của người khác vào AI.</li><li>Không dùng AI để làm ảnh, video giả mạo người khác.</li></ul>
+   <p><b>Câu lệnh mẫu:</b> "Hãy phân tích đoạn tin sau: [dán nội dung]. Liệt kê chi tiết đáng ngờ, nêu 3 câu hỏi cần xác minh và gợi ý nguồn chính thống để đối chiếu. Không kết luận nếu chưa đủ căn cứ."</p>`},
+ {t:"Pháp luật em cần biết", h:`<div class="law"><b>Luật An ninh mạng năm 2025</b> (số 116/2025/QH15) được Quốc hội thông qua ngày 10/12/2025, có hiệu lực từ 01/7/2026, quy định các hành vi bị nghiêm cấm trên không gian mạng như tuyên truyền chống Nhà nước, xuyên tạc lịch sử, đưa thông tin sai sự thật gây hoang mang, làm nhục, vu khống người khác.</div>
+   <div class="law"><b>Xử phạt hành chính:</b> chia sẻ thông tin giả mạo, sai sự thật trên mạng xã hội có thể bị phạt tiền, trường hợp gây hoang mang trong nhân dân có thể bị phạt đến 50 triệu đồng, kèm buộc gỡ bỏ thông tin hoặc khóa tài khoản (Nghị định 174/2026/NĐ-CP, hiệu lực từ 01/7/2026).</div>
+   <div class="law"><b>Người chưa thành niên vẫn phải chịu trách nhiệm:</b> người từ đủ 14 tuổi có thể bị xử phạt vi phạm hành chính; nếu bị phạt tiền mà không có tiền nộp thì cha mẹ phải nộp thay. Hành vi nghiêm trọng có thể bị truy cứu trách nhiệm hình sự theo Bộ luật Hình sự (như tội đưa hoặc sử dụng trái phép thông tin mạng máy tính, mạng viễn thông; tội lừa đảo chiếm đoạt tài sản).</div>
+   <p class="small">Nội dung tóm tắt để học sinh dễ hiểu; khi cần chính xác, xem văn bản gốc trên cổng thông tin pháp luật của Nhà nước.</p>`},
+ {t:"Khi cần giúp đỡ", h:`<ul><li>Báo ngay cho cha mẹ, giáo viên chủ nhiệm, thầy cô em tin tưởng.</li><li>Công an: gọi <b>113</b>.</li><li>Tổng đài quốc gia bảo vệ trẻ em: gọi <b>111</b> (miễn phí).</li><li>Báo cáo bài viết, tài khoản vi phạm ngay trên mạng xã hội.</li><li>Giữ lại bằng chứng (chụp màn hình, đường link) để gửi cho cơ quan chức năng, không chia sẻ lên mạng.</li></ul>`}
+];
+function renderLearn(){
+  $("#learnBox").innerHTML = LEARN.map((l,k) => `<details data-k="${k}"><summary>${esc(l.t)}</summary><div>${l.h}</div></details>`).join("");
+  const seen = new Set(store.get("seen", []));
+  document.querySelectorAll("#learnBox details").forEach(d => d.addEventListener("toggle", () => {
+    if(d.open && !seen.has(d.dataset.k)){ seen.add(d.dataset.k); store.set("seen", [...seen]); st.learned = seen.size; st.pts += 5; save(); }
+  }));
+}
+
+/* ====== BẢN TIN ====== */
+const SAMPLE_NEWS = [
+ {ngay:"", loai:"Lừa đảo", tieu_de:"Mẫu: Học sinh bị lừa qua chiêu \"việc nhẹ lương cao\"", tom_tat:"Đây là tin mẫu để minh họa cách hiển thị. Giáo viên thay bằng vụ việc thật đã được báo chí chính thống đưa tin.", dau_hieu:"Hứa trả tiền cho việc thả tim, bình luận; yêu cầu nạp tiền để mở khóa nhiệm vụ.", hau_qua:"Nạn nhân mất tiền; đối tượng lừa đảo có thể bị truy cứu trách nhiệm hình sự về tội lừa đảo chiếm đoạt tài sản.", nguon:"Tên báo, ngày đăng", link:"", sample:true},
+ {ngay:"", loai:"Tin giả", tieu_de:"Mẫu: Đăng tin sai sự thật về thiên tai bị xử phạt", tom_tat:"Tin mẫu. Mỗi tin nên gồm: chuyện gì xảy ra, người đăng đã làm gì sai, bị xử lý ra sao.", dau_hieu:"Ảnh cũ, ảnh nơi khác được gán cho địa phương; giọng điệu gây hoang mang.", hau_qua:"Người đăng bị cơ quan công an mời làm việc, xử phạt hành chính và buộc gỡ bài.", nguon:"Tên báo, ngày đăng", link:"", sample:true},
+ {ngay:"", loai:"Xuyên tạc", tieu_de:"Mẫu: Tài khoản ảo rải bình luận kích động", tom_tat:"Tin mẫu. Có thể chọn các bài phản bác quan điểm sai trái trên báo chính thống để học sinh hiểu thủ đoạn.", dau_hieu:"Nhiều tài khoản mới lập cùng đăng một nội dung giống hệt nhau.", hau_qua:"Tài khoản bị nền tảng khóa; cá nhân vi phạm bị xử lý theo quy định.", nguon:"Tên báo, ngày đăng", link:"", sample:true}
+];
+let NEWS = [], nFilter = "Tất cả";
+function parseCSV(text){
+  const rows = []; let row = [], f = "", q = false;
+  for(let i=0;i<text.length;i++){
+    const c = text[i];
+    if(q){ if(c === '"'){ if(text[i+1] === '"'){ f += '"'; i++; } else q = false; } else f += c; }
+    else if(c === '"') q = true;
+    else if(c === ","){ row.push(f); f = ""; }
+    else if(c === "\n" || c === "\r"){ if(c === "\r" && text[i+1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+    else f += c;
+  }
+  if(f !== "" || row.length){ row.push(f); rows.push(row); }
+  const head = (rows.shift() || []).map(h => h.trim().toLowerCase());
+  return rows.filter(r => r.some(x => x.trim())).map(r => Object.fromEntries(head.map((h,k) => [h, (r[k]||"").trim()])));
+}
+async function loadNews(){
+  if(CONFIG.NEWS_CSV_URL){
+    try{
+      const r = await fetch(CONFIG.NEWS_CSV_URL, {cache:"no-store"});
+      if(!r.ok) throw 0;
+      NEWS = parseCSV(await r.text()).filter(n => n.tieu_de).reverse();
+      $("#nState").textContent = NEWS.length ? "Cập nhật lúc " + new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"}) + ". Kéo xuống để xem." : "Chưa có tin nào.";
+    }catch(e){ NEWS = SAMPLE_NEWS; $("#nState").textContent = "Không tải được bản tin, đang hiển thị tin mẫu."; }
+  } else { NEWS = SAMPLE_NEWS; $("#nState").textContent = "Chưa kết nối Google Sheet: đang hiển thị tin mẫu."; }
+  renderNews();
+}
+function renderNews(){
+  const cats = ["Tất cả", ...new Set(NEWS.map(n => n.loai).filter(Boolean))];
+  $("#nFil").innerHTML = cats.map(c => `<button class="chip ${c===nFilter?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  document.querySelectorAll("#nFil .chip").forEach(b => b.addEventListener("click", () => { nFilter = b.dataset.c; renderNews(); }));
+  const list = NEWS.filter(n => nFilter === "Tất cả" || n.loai === nFilter);
+  $("#nBox").innerHTML = list.map(n => {
+    const link = /^https?:\/\//i.test(n.link||"") ? `<a href="${esc(n.link)}" target="_blank" rel="noopener">Đọc bài gốc: ${esc(n.nguon || n.link)}</a>` : `<span>${esc(n.nguon)}</span>`;
+    return `<article class="card news">${n.sample?'<div class="sample">TIN MẪU</div>':""}
+      <span class="tag">${esc(n.loai || "Cảnh báo")}</span> ${n.ngay?`<span class="small">${esc(n.ngay)}</span>`:""}
+      <h3>${esc(n.tieu_de)}</h3><p>${esc(n.tom_tat)}</p>
+      <dl>${n.dau_hieu?`<dt>Dấu hiệu nhận biết</dt><dd>${esc(n.dau_hieu)}</dd>`:""}${n.hau_qua?`<dt>Hậu quả, xử lý</dt><dd>${esc(n.hau_qua)}</dd>`:""}<dt>Nguồn</dt><dd>${link}</dd></dl></article>`;
+  }).join("") || `<p class="mute">Không có tin trong mục này.</p>`;
+}
+
+/* ====== BÀI KIỂM TRA ====== */
+const TEST = [
+ ["Trang \"Tin nóng 24h\" mới lập 3 ngày đăng: \"Bộ Giáo dục cho học sinh nghỉ học 1 tháng từ tuần sau\", không ghi nguồn.",[1,2]],
+ ["Tin nhắn: \"Bạn trúng thưởng iPhone, bấm link nhận quà, phí vận chuyển 50.000đ\".",[1]],
+ ["Trang Cổng Thông tin điện tử Chính phủ có dấu xác minh thông báo lịch nghỉ Tết.",[0]],
+ ["Ảnh \"đê vỡ sáng nay\"; tìm kiếm ảnh ngược cho thấy ảnh đã có từ nhiều năm trước ở nơi khác.",[1]],
+ ["Tài khoản không có ảnh thật, 12 bạn bè, mỗi ngày chia sẻ hơn 50 bài chính trị giật gân.",[1]],
+ ["Cuộc gọi video từ người xưng là công an, yêu cầu chuyển tiền vào \"tài khoản tạm giữ\".",[1]],
+ ["Video người nổi tiếng kêu gọi đầu tư tiền ảo, khẩu hình không khớp lời nói.",[1]],
+ ["Bài viết \"Sự thật lịch sử sách giáo khoa giấu\", không tác giả, kêu gọi \"chia sẻ trước khi bị xóa\".",[1]],
+ ["\"Tuyển cộng tác viên online, 500.000đ/ngày, chỉ cần nạp trước 200.000đ\".",[1]],
+ ["Báo An Giang điện tử đăng lịch cắt điện, có tên đơn vị điện lực và số điện thoại liên hệ.",[0]]
+];
+let T = null;
+function renderTestStart(){
+  const last = store.get("lastTest", null);
+  $("#tBox").innerHTML = `<div class="card"><p>Mỗi tình huống, em chọn đáp án phù hợp. Làm trung thực để thầy cô biết em tiến bộ thế nào.</p>
+    <div class="field"><label for="tName">Họ và tên (có thể bỏ trống)</label><input id="tName" autocomplete="name" value="${esc(store.get("name",""))}"></div>
+    <div class="field"><label for="tClass">Lớp</label><input id="tClass" placeholder="Ví dụ: 10A1" value="${esc(store.get("cls",""))}"></div>
+    <div class="field"><label>Lần làm bài</label><div class="seg"><button class="choice" data-lan="Trước">Lần 1 (trước khi học)</button><button class="choice" data-lan="Sau">Lần 2 (sau khi học)</button></div></div>
+    ${last?`<p class="small">Lần gần nhất: ${esc(last.lan)} · ${esc(last.diem)}/10 điểm.</p>`:""}</div>`;
+  document.querySelectorAll("[data-lan]").forEach(b => b.addEventListener("click", () => {
+    store.set("name", $("#tName").value.trim()); store.set("cls", $("#tClass").value.trim());
+    T = {lan:b.dataset.lan, i:0, ans:[], name:$("#tName").value.trim(), cls:$("#tClass").value.trim()}; testQ();
+  }));
+}
+function testQ(){
+  if(T.i >= TEST.length) return testEnd();
+  const q = TEST[T.i];
+  $("#tBox").innerHTML = `<p class="small">Câu ${T.i+1}/10 · ${esc(T.lan==="Trước"?"Lần 1":"Lần 2")}</p><div class="bar"><i style="width:${T.i*10}%"></i></div>
+    <div class="card"><p style="margin:0">${esc(q[0])}</p></div>
+    <div class="choices">${CH.map((c,k)=>`<button class="choice" data-k="${k}">${c}</button>`).join("")}</div>`;
+  document.querySelectorAll("#tBox .choice").forEach(b => b.addEventListener("click", () => { T.ans.push(+b.dataset.k); T.i++; testQ(); }));
+}
+function testEnd(){
+  const diem = T.ans.filter((a,k) => TEST[k][1].includes(a)).length;
+  st.tests++; save();
+  const rec = {thoiGian:new Date().toLocaleString("vi-VN"), ten:T.name, lop:T.cls, lan:T.lan, diem, chiTiet:T.ans.map(a=>a+1).join("")};
+  store.set("lastTest", rec);
+  const txt = `Bài kiểm tra Lá chắn số\nHọ tên: ${rec.ten||"(ẩn danh)"} · Lớp: ${rec.lop||"-"}\nLần: ${rec.lan} · Điểm: ${diem}/10\nThời gian: ${rec.thoiGian}`;
+  $("#tBox").innerHTML = `<div class="card" style="text-align:center"><div class="score">${diem}/10</div><p>${diem>=8?"Rất tốt!":diem>=6?"Khá tốt, cố thêm chút nữa!":"Hãy học lại mục Kiến thức và chơi Thật hay giả nhé."}</p>
+    <p class="small" id="tSend">${CONFIG.RESULT_URL?"Đang gửi kết quả cho thầy cô…":"Chụp màn hình kết quả này gửi thầy cô, hoặc bấm Sao chép."}</p>
+    <div class="copy" id="tTxt">${esc(txt)}</div>
+    <div class="seg" style="margin-top:12px"><button class="btn ghost" id="tCopy">Sao chép</button><button class="btn" id="tReview">Xem đáp án</button></div></div>`;
+  $("#tCopy").addEventListener("click", async () => { try{ await navigator.clipboard.writeText(txt); $("#tCopy").textContent = "Đã sao chép"; }catch(e){ $("#tCopy").textContent = "Hãy chụp màn hình"; } });
+  $("#tReview").addEventListener("click", () => {
+    $("#tBox").insertAdjacentHTML("beforeend", TEST.map((q,k) => `<div class="card"><p style="margin:0 0 6px">${k+1}. ${esc(q[0])}</p><p class="small" style="margin:0">Em chọn: ${CH[T.ans[k]]} · Đáp án: ${q[1].map(a=>CH[a]).join(" hoặc ")} ${q[1].includes(T.ans[k])?"✓":"✗"}</p></div>`).join(""));
+    $("#tReview").disabled = true;
+  });
+  if(CONFIG.RESULT_URL){
+    fetch(CONFIG.RESULT_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(rec)})
+      .then(() => { $("#tSend").textContent = "Đã gửi kết quả cho thầy cô."; })
+      .catch(() => { $("#tSend").textContent = "Chưa gửi được (mất mạng?). Hãy chụp màn hình gửi thầy cô."; });
+  }
+}
+
+/* ====== KHỞI ĐỘNG ====== */
+paint(); renderSimPick(); renderLearn(); loadNews();
+go((location.hash || "#home").slice(1));
+window.addEventListener("hashchange", () => go(location.hash.slice(1)));
+}
+</script>
+</body>
+</html>
