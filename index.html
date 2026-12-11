@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lá chắn số</title>
-<meta name="claude:search" content="Ứng dụng học tập trên điện thoại giúp học sinh rèn kỹ năng nhận diện tin giả, lừa đảo trực tuyến và an toàn mạng. Gồm trò chơi Thật hay giả, mô phỏng tin nhắn lừa đảo, thư viện kiến thức, bản tin cảnh báo và bài kiểm tra. Giao diện thẻ, thanh điều hướng dưới, màu trắng với điểm nhấn đỏ cam.">
+<meta name="claude:search" content="Ứng dụng học tập trên điện thoại giúp học sinh rèn kỹ năng nhận diện tin giả, lừa đảo trực tuyến và an toàn mạng. Gồm trò chơi Thật hay giả, mô phỏng tin nhắn lừa đảo, thư viện kiến thức, bản tin cảnh báo và bài kiểm tra. Giao diện thẻ, thanh điều hướng dưới, màu trắng với điểm nhấn xanh aqua.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
 <style>
 /* VOICE: một trạm kiểm chứng thân thiện, nghiêm túc nhưng không dọa nạt
    IDEA: chiếc khiên và con dấu "ĐÃ KIỂM CHỨNG" — mỗi bài đăng đi qua trạm soi
-   PICTURE: khiên lớn trên nền đỏ cam ở trang chủ; bài đăng mô phỏng như bảng tin thật
-   COLOUR/TYPE: trắng ngà, mực than, đỏ cam cảnh báo, xanh dương tin cậy; Be Vietnam Pro
+   PICTURE: khiên lớn trên nền xanh aqua ở trang chủ; bài đăng mô phỏng như bảng tin thật
+   COLOUR/TYPE: xanh Aqua Splash (Pantone 2027) chủ đạo, xanh mòng két đậm cho nút và chữ nhấn, đỏ gạch chỉ dùng cho câu sai; Be Vietnam Pro
    LAYOUT: một cột cho điện thoại, thanh tab dưới, thẻ bo tròn */
-:root{color-scheme:light dark;--bg:light-dark(#faf8f4,#121212);--card:light-dark(#ffffff,#1d1d1d);--ink:light-dark(#1c1c1c,#f1eee8);--mute:light-dark(#5f5b55,#a9a39a);--line:light-dark(#e6e1d8,#333);--hot:#e8471c;--hot2:light-dark(#fde7df,#3a1d14);--ok:#1a7f4b;--ok2:light-dark(#dff3e7,#13301f);--blue:#1f5fd6;--blue2:light-dark(#e3ecfc,#142441);--warn:#b7791f;--warn2:light-dark(#fbf0d9,#33280f)}
+:root{color-scheme:light dark;--bg:light-dark(#faf8f4,#121212);--card:light-dark(#ffffff,#1d1d1d);--ink:light-dark(#1c1c1c,#f1eee8);--mute:light-dark(#5f5b55,#a9a39a);--line:light-dark(#e6e1d8,#333);--aqua:#85ced1;--deep:#0e6b70;--acc:light-dark(#0e6b70,#85ced1);--aqua2:light-dark(#e4f5f5,#112b2c);--hot:#c8553d;--hot2:light-dark(#fbe6e1,#3a1d14);--ok:#1a7f4b;--ok2:light-dark(#dff3e7,#13301f);--blue:#1f5fd6;--blue2:light-dark(#e3ecfc,#142441);--warn:#b7791f;--warn2:light-dark(#fbf0d9,#33280f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -25,7 +25,7 @@ p{margin:.3em 0 .8em}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
 .btn{appearance:none;border:0;border-radius:12px;min-height:48px;padding:10px 16px;font:600 16px/1.2 inherit;font-family:inherit;cursor:pointer;background:var(--ink);color:var(--bg);width:100%}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn.hot{background:var(--hot);color:#fff}
+.btn.hot{background:var(--deep);color:#fff}
 .btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .mute{color:var(--mute);font-size:14px}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--blue2);color:var(--blue)}
@@ -36,12 +36,12 @@ p{margin:.3em 0 .8em}
 <body>
 
 <style>
-.top{background:var(--hot);color:#fff;padding:22px 16px 28px;position:relative;overflow:hidden}
+.top{background:var(--aqua);color:#08383b;padding:22px 16px 28px;position:relative;overflow:hidden}
 .top .in{max-width:680px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:12px;align-items:center}
 .top p{opacity:.95;margin:0}
 .top svg{width:110px;height:128px}
 .stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
-.stat{background:rgba(255,255,255,.16);border-radius:12px;padding:8px 10px}
+.stat{background:rgba(255,255,255,.5);border-radius:12px;padding:8px 10px}
 .stat b{display:block;font-size:22px;line-height:1.1}
 .stat span{font-size:12.5px}
 </style>
@@ -53,8 +53,8 @@ p{margin:.3em 0 .8em}
     </div>
     <svg viewBox="0 0 120 140" aria-hidden="true">
       <path d="M60 6 108 24v38c0 34-21 58-48 72C33 120 12 96 12 62V24z" fill="#fff"/>
-      <path d="M60 6 108 24v38c0 34-21 58-48 72z" fill="#ffe3d9"/>
-      <path d="M60 18 97 32v30c0 27-16 47-37 59C39 109 23 89 23 62V32z" fill="#1c1c1c"/>
+      <path d="M60 6 108 24v38c0 34-21 58-48 72z" fill="#d3eeee"/>
+      <path d="M60 18 97 32v30c0 27-16 47-37 59C39 109 23 89 23 62V32z" fill="#0e6b70"/>
       <path d="M41 66l13 13 27-29" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
     <div class="stats" aria-live="polite">
@@ -72,8 +72,8 @@ p{margin:.3em 0 .8em}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:110px;display:flex;flex-direction:column;gap:6px}
 .tile b{font-size:16px}.tile span{font-size:13.5px;color:var(--mute)}
 .tile i{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff}
-.rule{border-left:6px solid var(--hot);background:var(--hot2)}
-.rule b{color:var(--hot)}
+.rule{border-left:6px solid var(--deep);background:var(--aqua2)}
+.rule b{color:var(--acc)}
 .badges{display:flex;flex-wrap:wrap;gap:8px}
 .bd{font-size:13px;padding:6px 10px;border-radius:99px;border:1.5px dashed var(--line);color:var(--mute)}
 .bd.got{border-style:solid;border-color:var(--ok);background:var(--ok2);color:var(--ok);font-weight:600}
@@ -85,7 +85,7 @@ p{margin:.3em 0 .8em}
     <p style="margin:.3em 0 0">Gặp tin gây sốc, gây giận dữ hay "chia sẻ gấp trước khi bị xóa"? Đừng bấm thích, bình luận hay chia sẻ ngay. Dừng lại, rồi kiểm chứng.</p>
   </div>
   <div class="grid2">
-    <button class="tile" data-go="game"><i style="background:var(--hot)">?</i><b>Thật hay giả?</b><span>Soi từng bài đăng, ghi điểm, nhận huy hiệu</span></button>
+    <button class="tile" data-go="game"><i style="background:var(--deep)">?</i><b>Thật hay giả?</b><span>Soi từng bài đăng, ghi điểm, nhận huy hiệu</span></button>
     <button class="tile" data-go="sim"><i style="background:var(--blue)">✉</i><b>Mô phỏng lừa đảo</b><span>Trò chuyện với "kẻ lừa đảo" và chọn cách xử lý</span></button>
     <button class="tile" data-go="learn"><i style="background:var(--ink)">i</i><b>Kiến thức</b><span>Quy trình kiểm chứng, chiêu lừa, pháp luật</span></button>
     <button class="tile" data-go="news"><i style="background:var(--warn)">!</i><b>Bản tin cảnh báo</b><span>Vụ việc thật, hậu quả thật, nguồn chính thống</span></button>
@@ -114,7 +114,7 @@ p{margin:.3em 0 .8em}
 .fb.good{background:var(--ok2)}.fb.bad{background:var(--hot2)}
 .fb ul{margin:.4em 0 0;padding-left:20px}
 .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 12px}
-.bar>i{display:block;height:100%;background:var(--hot);width:0;transition:width .3s}
+.bar>i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
 .stamp{display:inline-block;border:3px solid currentColor;border-radius:8px;padding:2px 10px;font-weight:800;transform:rotate(-4deg);letter-spacing:.02em}
 </style>
 <section class="view" id="v-game">
@@ -152,7 +152,7 @@ details[open] summary::after{content:"–"}
 details>div{padding-bottom:14px}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0}
 .steps li{counter-increment:s;position:relative;padding:0 0 12px 44px}
-.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--hot);color:#fff;display:grid;place-items:center;font-weight:800}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:800}
 .scam{border-left:5px solid var(--warn);padding:10px 12px;background:var(--warn2);border-radius:10px;margin:10px 0}
 .law{border-left:5px solid var(--blue);padding:10px 12px;background:var(--blue2);border-radius:10px;margin:10px 0}
 </style>
@@ -184,7 +184,7 @@ details>div{padding-bottom:14px}
 .field label{font-weight:600;font-size:15px}
 .field input,.field select{font:16px inherit;font-family:inherit;min-height:48px;border-radius:12px;border:1.5px solid var(--line);padding:8px 12px;background:var(--card);color:var(--ink)}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.score{font-size:56px;font-weight:800;line-height:1;color:var(--hot)}
+.score{font-size:56px;font-weight:800;line-height:1;color:var(--acc)}
 .copy{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:10px;font-size:14px}
 </style>
 <section class="view" id="v-test">
@@ -197,7 +197,7 @@ details>div{padding-bottom:14px}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:9}
 nav.tabs button{appearance:none;border:0;background:none;color:var(--mute);font:600 12px/1.2 inherit;font-family:inherit;min-height:52px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:10px}
 nav.tabs button svg{width:22px;height:22px}
-nav.tabs button.on{color:var(--hot)}
+nav.tabs button.on{color:var(--acc)}
 </style>
 <nav class="tabs" aria-label="Điều hướng">
   <button data-go="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Trang chủ</button>
@@ -221,7 +221,7 @@ const store = {
   get(k, d){ try { const v = localStorage.getItem("lcs_" + k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
   set(k, v){ try { localStorage.setItem("lcs_" + k, JSON.stringify(v)); } catch(e){} }
 };
-let st = store.get("st", {pts:0, best:0, streak:0, played:0, sims:[], learned:0, tests:0});
+let st = store.get("st", {pts:0, best:0, streak:0, played:0, right:0, sims:[], learned:0, tests:0});
 
 /* ====== HUY HIỆU ====== */
 const BADGES = [
@@ -304,7 +304,7 @@ function nextQ(){
 function answer(k){
   const p = G.cur, ok = k === p.a;
   document.querySelectorAll("#gBox .choice").forEach(b => { b.disabled = true; const a=+b.dataset.a; if(a===p.a) b.classList.add("right"); else if(a===k) b.classList.add("wrong"); });
-  if(ok){ G.right++; st.streak++; st.pts += 10; st.best = Math.max(st.best, st.streak); } else st.streak = 0;
+  if(ok){ G.right++; st.right = (st.right||0) + 1; st.streak++; st.pts += 10; st.best = Math.max(st.best, st.streak); } else st.streak = 0;
   st.played++; save();
   $("#gFb").innerHTML = `<div class="fb ${ok?"good":"bad"}"><span class="stamp" style="color:${ok?"var(--ok)":"var(--hot)"}">${ok?"CHÍNH XÁC":"CHƯA ĐÚNG"}</span>
     <p style="margin-top:10px"><b>Đáp án: ${CH[p.a]}.</b></p><ul>${p.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>
@@ -472,54 +472,85 @@ function renderNews(){
 }
 
 /* ====== BÀI KIỂM TRA ====== */
-const TEST = [
- ["Trang \"Tin nóng 24h\" mới lập 3 ngày đăng: \"Bộ Giáo dục cho học sinh nghỉ học 1 tháng từ tuần sau\", không ghi nguồn.",[1,2]],
- ["Tin nhắn: \"Bạn trúng thưởng iPhone, bấm link nhận quà, phí vận chuyển 50.000đ\".",[1]],
- ["Trang Cổng Thông tin điện tử Chính phủ có dấu xác minh thông báo lịch nghỉ Tết.",[0]],
- ["Ảnh \"đê vỡ sáng nay\"; tìm kiếm ảnh ngược cho thấy ảnh đã có từ nhiều năm trước ở nơi khác.",[1]],
- ["Tài khoản không có ảnh thật, 12 bạn bè, mỗi ngày chia sẻ hơn 50 bài chính trị giật gân.",[1]],
- ["Cuộc gọi video từ người xưng là công an, yêu cầu chuyển tiền vào \"tài khoản tạm giữ\".",[1]],
- ["Video người nổi tiếng kêu gọi đầu tư tiền ảo, khẩu hình không khớp lời nói.",[1]],
- ["Bài viết \"Sự thật lịch sử sách giáo khoa giấu\", không tác giả, kêu gọi \"chia sẻ trước khi bị xóa\".",[1]],
- ["\"Tuyển cộng tác viên online, 500.000đ/ngày, chỉ cần nạp trước 200.000đ\".",[1]],
- ["Báo An Giang điện tử đăng lịch cắt điện, có tên đơn vị điện lực và số điện thoại liên hệ.",[0]]
-];
+/* Hai đề tương đương: Đề A dùng cho Lần 1 (trước khi học), Đề B dùng cho Lần 2 (sau khi học).
+   Mỗi câu: [tình huống, các đáp án được chấp nhận, nhóm kỹ năng] */
+const TESTS = {
+ A: [
+ ["Trang \"Tin nóng 24h\" mới lập 3 ngày đăng: \"Bộ Giáo dục cho học sinh nghỉ học 1 tháng từ tuần sau\", không ghi nguồn.",[1,2],"Tin đồn về chính sách"],
+ ["Tin nhắn: \"Bạn trúng thưởng iPhone, bấm link nhận quà, phí vận chuyển 50.000đ\".",[1],"Lừa đảo trúng thưởng, đường link lạ"],
+ ["Trang Cổng Thông tin điện tử Chính phủ có dấu xác minh thông báo lịch nghỉ Tết.",[0],"Nhận ra nguồn chính thống"],
+ ["Ảnh \"đê vỡ sáng nay\"; tìm kiếm ảnh ngược cho thấy ảnh đã có từ nhiều năm trước ở nơi khác.",[1],"Ảnh, video cũ bị gán sai"],
+ ["Tài khoản không có ảnh thật, 12 bạn bè, mỗi ngày chia sẻ hơn 50 bài chính trị giật gân.",[1],"Tài khoản ảo"],
+ ["Cuộc gọi video từ người xưng là công an, yêu cầu chuyển tiền vào \"tài khoản tạm giữ\".",[1],"Giả danh cơ quan chức năng"],
+ ["Video người nổi tiếng kêu gọi đầu tư tiền ảo, khẩu hình không khớp lời nói.",[1],"Deepfake"],
+ ["Bài viết \"Sự thật lịch sử sách giáo khoa giấu\", không tác giả, kêu gọi \"chia sẻ trước khi bị xóa\".",[1],"Xuyên tạc lịch sử"],
+ ["\"Tuyển cộng tác viên online, 500.000đ/ngày, chỉ cần nạp trước 200.000đ\".",[1],"Việc nhẹ lương cao"],
+ ["Báo An Giang điện tử đăng lịch cắt điện, có tên đơn vị điện lực và số điện thoại liên hệ.",[0],"Nhận ra nguồn chính thống"]
+ ],
+ B: [
+ ["Trang \"Tin Giáo Dục 24/7\" đăng: \"Từ năm sau bỏ thi tốt nghiệp THPT\", không có số hiệu văn bản, không dẫn nguồn.",[1,2],"Tin đồn về chính sách"],
+ ["Tin nhắn: \"Bạn được chọn nhận học bổng 5 triệu đồng, bấm link điền số thẻ ngân hàng và mã OTP để nhận\".",[1],"Lừa đảo trúng thưởng, đường link lạ"],
+ ["Trang của Bộ Giáo dục và Đào tạo có dấu xác minh đăng lịch thi, kèm đường dẫn tới văn bản chính thức.",[0],"Nhận ra nguồn chính thống"],
+ ["Video \"cháy chợ tối qua ở Châu Đốc\"; tìm kiếm ảnh ngược cho thấy video quay ở nước ngoài từ năm trước.",[1],"Ảnh, video cũ bị gán sai"],
+ ["Hàng chục tài khoản mới lập trong tuần cùng đăng một bình luận giống hệt nhau dưới bài viết của trang chính quyền.",[1],"Tài khoản ảo"],
+ ["Người gọi xưng là cán bộ tòa án, yêu cầu em cài một ứng dụng lạ để \"xác minh hồ sơ\" và không được kể với gia đình.",[1],"Giả danh cơ quan chức năng"],
+ ["Clip \"bác sĩ nổi tiếng\" quảng cáo thuốc chữa khỏi tiểu đường trong 7 ngày, giọng nói đều đều, khẩu hình lệch.",[1],"Deepfake"],
+ ["Bài viết ẩn danh \"Những điều không ai dám nói về ngày 30/4\", phủ nhận sự kiện lịch sử, kêu gọi lan truyền gấp.",[1],"Xuyên tạc lịch sử"],
+ ["\"Tuyển người mua hàng ảo trên sàn thương mại điện tử, hoàn tiền và hoa hồng 15%, cần ứng tiền mua hàng trước\".",[1],"Việc nhẹ lương cao"],
+ ["Trang Công an tỉnh có dấu xác minh cảnh báo một thủ đoạn lừa đảo mới, kèm số điện thoại trực ban để liên hệ.",[0],"Nhận ra nguồn chính thống"]
+ ]
+};
 let T = null;
 function renderTestStart(){
   const last = store.get("lastTest", null);
-  $("#tBox").innerHTML = `<div class="card"><p>Mỗi tình huống, em chọn đáp án phù hợp. Làm trung thực để thầy cô biết em tiến bộ thế nào.</p>
+  const did = store.get("didTest", {});
+  $("#tBox").innerHTML = `<div class="card"><p>Bài kiểm tra có 2 lần, mỗi lần 10 tình huống khác nhau. Làm <b>Lần 1</b> trước khi học, làm <b>Lần 2</b> khi thầy cô yêu cầu. Hãy làm trung thực để thầy cô biết em tiến bộ thế nào.</p>
     <div class="field"><label for="tName">Họ và tên (có thể bỏ trống)</label><input id="tName" autocomplete="name" value="${esc(store.get("name",""))}"></div>
     <div class="field"><label for="tClass">Lớp</label><input id="tClass" placeholder="Ví dụ: 10A1" value="${esc(store.get("cls",""))}"></div>
-    <div class="field"><label>Lần làm bài</label><div class="seg"><button class="choice" data-lan="Trước">Lần 1 (trước khi học)</button><button class="choice" data-lan="Sau">Lần 2 (sau khi học)</button></div></div>
-    ${last?`<p class="small">Lần gần nhất: ${esc(last.lan)} · ${esc(last.diem)}/10 điểm.</p>`:""}</div>`;
+    <p class="small" style="margin-top:-4px">Ghi tên và lớp giống nhau ở cả 2 lần để thầy cô so sánh được sự tiến bộ của em.</p>
+    <div class="field"><label>Lần làm bài</label><div class="seg"><button class="choice" data-lan="Trước">Lần 1${did.A?" ✓":""}<br><span class="small">trước khi học</span></button><button class="choice" data-lan="Sau">Lần 2${did.B?" ✓":""}<br><span class="small">sau khi học</span></button></div></div>
+    ${last?`<p class="small">Lần gần nhất: ${esc(last.lan==="Trước"?"Lần 1":"Lần 2")} · ${esc(last.diem)}/10 điểm.</p>`:""}</div>`;
   document.querySelectorAll("[data-lan]").forEach(b => b.addEventListener("click", () => {
     store.set("name", $("#tName").value.trim()); store.set("cls", $("#tClass").value.trim());
-    T = {lan:b.dataset.lan, i:0, ans:[], name:$("#tName").value.trim(), cls:$("#tClass").value.trim()}; testQ();
+    const de = b.dataset.lan === "Trước" ? "A" : "B";
+    T = {lan:b.dataset.lan, de, Q:TESTS[de], i:0, ans:[], name:$("#tName").value.trim(), cls:$("#tClass").value.trim()}; testQ();
   }));
 }
 function testQ(){
-  if(T.i >= TEST.length) return testEnd();
-  const q = TEST[T.i];
-  $("#tBox").innerHTML = `<p class="small">Câu ${T.i+1}/10 · ${esc(T.lan==="Trước"?"Lần 1":"Lần 2")}</p><div class="bar"><i style="width:${T.i*10}%"></i></div>
+  if(T.i >= T.Q.length) return testEnd();
+  const q = T.Q[T.i];
+  $("#tBox").innerHTML = `<p class="small">Câu ${T.i+1}/10 · ${T.lan==="Trước"?"Lần 1":"Lần 2"}</p><div class="bar"><i style="width:${T.i*10}%"></i></div>
     <div class="card"><p style="margin:0">${esc(q[0])}</p></div>
     <div class="choices">${CH.map((c,k)=>`<button class="choice" data-k="${k}">${c}</button>`).join("")}</div>`;
   document.querySelectorAll("#tBox .choice").forEach(b => b.addEventListener("click", () => { T.ans.push(+b.dataset.k); T.i++; testQ(); }));
 }
 function testEnd(){
-  const diem = T.ans.filter((a,k) => TEST[k][1].includes(a)).length;
+  const Q = T.Q;
+  const dung = T.ans.map((a,k) => Q[k][1].includes(a) ? 1 : 0);
+  const diem = dung.reduce((x,y) => x + y, 0);
   st.tests++; save();
-  const rec = {thoiGian:new Date().toLocaleString("vi-VN"), ten:T.name, lop:T.cls, lan:T.lan, diem, chiTiet:T.ans.map(a=>a+1).join("")};
+  const did = store.get("didTest", {}); did[T.de] = true; store.set("didTest", did);
+  const rec = {thoiGian:new Date().toLocaleString("vi-VN"), ten:T.name, lop:T.cls, lan:T.lan, de:T.de, diem,
+    chiTiet:T.ans.map(a=>a+1).join(""), dungSai:dung.join(""),
+    soCauDaChoi:st.played||0, soCauDung:st.right||0, soMoPhong:(st.sims||[]).length, soMucKienThuc:st.learned||0, diemTichLuy:st.pts||0};
   store.set("lastTest", rec);
-  const txt = `Bài kiểm tra Lá chắn số\nHọ tên: ${rec.ten||"(ẩn danh)"} · Lớp: ${rec.lop||"-"}\nLần: ${rec.lan} · Điểm: ${diem}/10\nThời gian: ${rec.thoiGian}`;
-  $("#tBox").innerHTML = `<div class="card" style="text-align:center"><div class="score">${diem}/10</div><p>${diem>=8?"Rất tốt!":diem>=6?"Khá tốt, cố thêm chút nữa!":"Hãy học lại mục Kiến thức và chơi Thật hay giả nhé."}</p>
+  const isPost = T.lan === "Sau";
+  const txt = `Bài kiểm tra Lá chắn số\nHọ tên: ${rec.ten||"(ẩn danh)"} · Lớp: ${rec.lop||"-"}\n${isPost?"Lần 2":"Lần 1"} · Điểm: ${diem}/10\nThời gian: ${rec.thoiGian}`;
+  $("#tBox").innerHTML = `<div class="card" style="text-align:center"><div class="score">${diem}/10</div><p>${diem>=8?"Rất tốt!":diem>=6?"Khá tốt, cố thêm chút nữa!":"Hãy học mục Kiến thức và chơi Thật hay giả nhé."}</p>
     <p class="small" id="tSend">${CONFIG.RESULT_URL?"Đang gửi kết quả cho thầy cô…":"Chụp màn hình kết quả này gửi thầy cô, hoặc bấm Sao chép."}</p>
     <div class="copy" id="tTxt">${esc(txt)}</div>
-    <div class="seg" style="margin-top:12px"><button class="btn ghost" id="tCopy">Sao chép</button><button class="btn" id="tReview">Xem đáp án</button></div></div>`;
+    ${isPost
+      ? `<div class="seg" style="margin-top:12px"><button class="btn ghost" id="tCopy">Sao chép</button><button class="btn" id="tReview">Xem đáp án</button></div>`
+      : `<p class="small" style="margin-top:12px">Đáp án sẽ không hiện ở Lần 1 để bài làm Lần 2 phản ánh đúng sự tiến bộ của em. Bây giờ hãy chơi "Thật hay giả?", làm các tình huống mô phỏng và đọc mục Kiến thức nhé!</p>
+         <div class="seg" style="margin-top:12px"><button class="btn ghost" id="tCopy">Sao chép</button><button class="btn hot" data-go="game">Chơi Thật hay giả</button></div>`}
+    </div>`;
   $("#tCopy").addEventListener("click", async () => { try{ await navigator.clipboard.writeText(txt); $("#tCopy").textContent = "Đã sao chép"; }catch(e){ $("#tCopy").textContent = "Hãy chụp màn hình"; } });
-  $("#tReview").addEventListener("click", () => {
-    $("#tBox").insertAdjacentHTML("beforeend", TEST.map((q,k) => `<div class="card"><p style="margin:0 0 6px">${k+1}. ${esc(q[0])}</p><p class="small" style="margin:0">Em chọn: ${CH[T.ans[k]]} · Đáp án: ${q[1].map(a=>CH[a]).join(" hoặc ")} ${q[1].includes(T.ans[k])?"✓":"✗"}</p></div>`).join(""));
-    $("#tReview").disabled = true;
-  });
+  if(isPost){
+    $("#tReview").addEventListener("click", () => {
+      $("#tBox").insertAdjacentHTML("beforeend", Q.map((q,k) => `<div class="card"><p style="margin:0 0 6px">${k+1}. ${esc(q[0])}</p><p class="small" style="margin:0">Em chọn: ${CH[T.ans[k]]} · Đáp án: ${q[1].map(a=>CH[a]).join(" hoặc ")} ${dung[k]?"✓":"✗"}</p></div>`).join(""));
+      $("#tReview").disabled = true;
+    });
+  }
   if(CONFIG.RESULT_URL){
     fetch(CONFIG.RESULT_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(rec)})
       .then(() => { $("#tSend").textContent = "Đã gửi kết quả cho thầy cô."; })
